@@ -62,17 +62,25 @@ while($row = mysqli_fetch_assoc($assigned_grades_query)) {
                 <h2>Teacher Profile</h2>
             </div>
             <div class="card-body">
+                <p><strong>Teacher ID:</strong> <?php echo htmlspecialchars($teacher_data['teacher_id_code'] ?? 'N/A'); ?></p>
                 <p><strong>Full Name:</strong> <?php echo htmlspecialchars($teacher_data['full_name']); ?></p>
-                <p><strong>Subject:</strong> <?php echo htmlspecialchars($teacher_data['subject']); ?></p>
+                <p><strong>Name with Initials:</strong> <?php echo htmlspecialchars($teacher_data['name_with_initials'] ?? 'N/A'); ?></p>
+                <p><strong>Position:</strong> <?php echo htmlspecialchars($teacher_data['position'] ?? 'Teacher'); ?></p>
+                <p><strong>NIC Number:</strong> <?php echo htmlspecialchars($teacher_data['nic_number'] ?? 'N/A'); ?></p>
                 <p><strong>Date of Birth:</strong> <?php echo htmlspecialchars($teacher_data['date_of_birth'] ?? 'N/A'); ?></p>
-                <p><strong>Permanent Address:</strong> <?php echo nl2br(htmlspecialchars($teacher_data['permanent_address'] ?? 'N/A')); ?></p>
+                <div class="form-row">
+                    <p><strong>Phone Number:</strong> <?php echo htmlspecialchars($teacher_data['mobile_number'] ?? 'N/A'); ?></p>
+                    <p><strong>WhatsApp Number:</strong> <?php echo htmlspecialchars($teacher_data['whatsapp_number'] ?? 'N/A'); ?></p>
+                </div>
+                <p><strong>Email:</strong> <?php echo htmlspecialchars($teacher_data['email'] ?? 'N/A'); ?></p>
+                <p><strong>Address:</strong> <?php echo nl2br(htmlspecialchars($teacher_data['permanent_address'] ?? 'N/A')); ?></p>
                 <p><strong>Date of First Appointment:</strong> <?php echo htmlspecialchars($teacher_data['date_of_first_appointment'] ?? 'N/A'); ?></p>
                 <p><strong>Appointed Subject:</strong> <?php echo htmlspecialchars($teacher_data['appointed_subject'] ?? 'N/A'); ?></p>
-                <p><strong>Teacher Grade:</strong> <?php echo htmlspecialchars($teacher_data['teacher_grade'] ?? 'N/A'); ?></p>
+                <p><strong>Teaching Subjects:</strong> <?php echo htmlspecialchars($teacher_data['teaching_subjects'] ?? 'N/A'); ?></p>
+                <p><strong>Present Grade:</strong> <?php echo htmlspecialchars($teacher_data['present_grade'] ?? 'N/A'); ?></p>
+                <p><strong>Medium of Instruction:</strong> <?php echo htmlspecialchars($teacher_data['medium'] ?? 'N/A'); ?></p>
                 <p><strong>Education Qualification:</strong> <?php echo nl2br(htmlspecialchars($teacher_data['education_qualification'] ?? 'N/A')); ?></p>
                 <p><strong>Professional Qualifications:</strong> <?php echo nl2br(htmlspecialchars($teacher_data['professional_qualifications'] ?? 'N/A')); ?></p>
-                <p><strong>Medium:</strong> <?php echo htmlspecialchars($teacher_data['medium'] ?? 'N/A'); ?></p>
-                <p><strong>Mobile Number:</strong> <?php echo htmlspecialchars($teacher_data['mobile_number'] ?? 'N/A'); ?></p>
                 <p><strong>Assigned Grades:</strong> 
                     <?php 
                         if (!empty($assigned_grades)) {

@@ -127,13 +127,11 @@ $res = mysqli_query($conn, "SELECT t.*,
                     <table>
                         <thead>
                             <tr>
-                                <th>ID</th>
+                                <th>Teacher ID</th>
                                 <th>Name</th>
-                                <th>Subject</th>
-                                <th>Grade</th>
+                                <th>Position</th>
                                 <th>Mobile</th>
-                                <th>Medium</th>
-                                <th>DOB</th>
+                                <th>Present Grade</th>
                                 <th>Assigned Grades</th>
                             </tr>
                         </thead>
@@ -141,19 +139,17 @@ $res = mysqli_query($conn, "SELECT t.*,
                             <?php if (mysqli_num_rows($res) > 0): ?>
                                 <?php while($row = mysqli_fetch_assoc($res)): ?>
                                     <tr>
-                                        <td><?php echo htmlspecialchars($row['id']); ?></td>
+                                        <td><?php echo htmlspecialchars($row['teacher_id_code'] ?? $row['id']); ?></td>
                                         <td><?php echo htmlspecialchars($row['full_name']); ?></td>
-                                        <td><?php echo htmlspecialchars($row['subject']); ?></td>
-                                        <td><?php echo htmlspecialchars($row['teacher_grade'] ?? 'N/A'); ?></td>
+                                        <td><?php echo htmlspecialchars($row['position'] ?? 'Teacher'); ?></td>
                                         <td><?php echo htmlspecialchars($row['mobile_number'] ?? 'N/A'); ?></td>
-                                        <td><?php echo htmlspecialchars($row['medium'] ?? 'N/A'); ?></td>
-                                        <td><?php echo htmlspecialchars($row['date_of_birth'] ?? 'N/A'); ?></td>
+                                        <td><?php echo htmlspecialchars($row['present_grade'] ?? 'N/A'); ?></td>
                                         <td><?php echo htmlspecialchars($row['assigned_grades'] ?? 'None'); ?></td>
                                     </tr>
                                 <?php endwhile; ?>
                             <?php else: ?>
                                 <tr>
-                                    <td colspan="8" class="text-center">No teachers found in your assigned section.</td>
+                                    <td colspan="6" class="text-center">No teachers found in your assigned section.</td>
                                 </tr>
                             <?php endif; ?>
                         </tbody>
