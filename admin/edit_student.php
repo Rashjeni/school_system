@@ -65,6 +65,13 @@ if (!empty($selected_grade_id)) {
 if(isset($_POST['update'])){
     $admin_number = mysqli_real_escape_string($conn, $_POST['admin_number']);
     $full_name = mysqli_real_escape_string($conn, $_POST['full_name']);
+    $father_name = mysqli_real_escape_string($conn, $_POST['father_name']);
+    $father_occupation = mysqli_real_escape_string($conn, $_POST['father_occupation']);
+    $mother_name = mysqli_real_escape_string($conn, $_POST['mother_name']);
+    $mother_occupation = mysqli_real_escape_string($conn, $_POST['mother_occupation']);
+    $blood_group = mysqli_real_escape_string($conn, $_POST['blood_group']);
+    $sibling_name = mysqli_real_escape_string($conn, $_POST['sibling_name']);
+    $sibling_grade = mysqli_real_escape_string($conn, $_POST['sibling_grade']);
     $parents_name = mysqli_real_escape_string($conn, $_POST['parents_name']);
     $contact_number = mysqli_real_escape_string($conn, $_POST['contact_number']);
     $grade_id_post = mysqli_real_escape_string($conn, $_POST['grade']);
@@ -111,6 +118,13 @@ if(isset($_POST['update'])){
     $update_student_sql = "UPDATE students SET 
                            admin_number='$admin_number', 
                            full_name='$full_name', 
+                           father_name='$father_name',
+                           father_occupation='$father_occupation',
+                           mother_name='$mother_name',
+                           mother_occupation='$mother_occupation',
+                           blood_group='$blood_group',
+                           sibling_name='$sibling_name',
+                           sibling_grade='$sibling_grade',
                            parent_name='$parents_name', 
                            contact_number='$contact_number', 
                            current_grade='$grade_id_post', 
@@ -217,8 +231,60 @@ if(isset($_POST['update'])){
                         <input type="text" id="full_name" name="full_name" required 
                                value="<?php echo htmlspecialchars($student['full_name']); ?>">
                     </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="father_name">Father's Name:</label>
+                            <input type="text" id="father_name" name="father_name" 
+                                   value="<?php echo htmlspecialchars($student['father_name'] ?? ''); ?>">
+                        </div>
+                        <div class="form-group">
+                            <label for="father_occupation">Father's Occupation:</label>
+                            <input type="text" id="father_occupation" name="father_occupation" 
+                                   value="<?php echo htmlspecialchars($student['father_occupation'] ?? ''); ?>">
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="mother_name">Mother's Name:</label>
+                            <input type="text" id="mother_name" name="mother_name" 
+                                   value="<?php echo htmlspecialchars($student['mother_name'] ?? ''); ?>">
+                        </div>
+                        <div class="form-group">
+                            <label for="mother_occupation">Mother's Occupation:</label>
+                            <input type="text" id="mother_occupation" name="mother_occupation" 
+                                   value="<?php echo htmlspecialchars($student['mother_occupation'] ?? ''); ?>">
+                        </div>
+                    </div>
                     <div class="form-group">
-                        <label for="parents_name">Parents' Name:</label>
+                        <label for="blood_group">Blood Group:</label>
+                        <select id="blood_group" name="blood_group">
+                            <option value="">Select Blood Group</option>
+                            <?php 
+                            $bg_options = ['A+', 'A-', 'B+', 'B-', 'O+', 'O-', 'AB+', 'AB-'];
+                            foreach($bg_options as $option): ?>
+                                <option value="<?php echo $option; ?>" <?php echo (($student['blood_group'] ?? '') == $option) ? 'selected' : ''; ?>>
+                                    <?php echo $option; ?>
+                                </option>
+                            <?php endforeach; ?>
+                        </select>
+                    </div>
+                    <div class="card-subtitle">
+                        <h3>Sibling Information (If in this school)</h3>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="sibling_name">Sibling Name:</label>
+                            <input type="text" id="sibling_name" name="sibling_name" 
+                                   value="<?php echo htmlspecialchars($student['sibling_name'] ?? ''); ?>">
+                        </div>
+                        <div class="form-group">
+                            <label for="sibling_grade">Sibling Grade:</label>
+                            <input type="text" id="sibling_grade" name="sibling_grade" 
+                                   value="<?php echo htmlspecialchars($student['sibling_grade'] ?? ''); ?>">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="parents_name">Guardians' Name (If different from parents):</label>
                         <input type="text" id="parents_name" name="parents_name" 
                                value="<?php echo htmlspecialchars($student['parent_name']); ?>">
                     </div>

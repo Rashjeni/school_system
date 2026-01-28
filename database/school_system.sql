@@ -18,16 +18,38 @@ CREATE TABLE students (
     user_id INT UNIQUE,
     admin_number VARCHAR(50) UNIQUE,
     full_name VARCHAR(100) NOT NULL,
+    father_name VARCHAR(100),
+    father_occupation VARCHAR(100),
+    mother_name VARCHAR(100),
+    mother_occupation VARCHAR(100),
+    blood_group VARCHAR(10),
+    sibling_name VARCHAR(100),
+    sibling_grade VARCHAR(50),
     parent_name VARCHAR(100),
     contact_number VARCHAR(20),
     current_grade INT NOT NULL,
     joined_grade INT NOT NULL,
+    class_id INT,
+    stream VARCHAR(50),
     status ENUM('active','left') DEFAULT 'active',
     date_joined DATE DEFAULT CURRENT_DATE,
     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE,
     FOREIGN KEY (current_grade) REFERENCES grades(id),
-    FOREIGN KEY (joined_grade) REFERENCES grades(id)
+    FOREIGN KEY (joined_grade) REFERENCES grades(id),
+    FOREIGN KEY (class_id) REFERENCES classes(id)
 );
+
+-- Note: If the database is already created, run these ALTER TABLE commands:
+-- ALTER TABLE students ADD COLUMN father_name VARCHAR(100) AFTER full_name;
+-- ALTER TABLE students ADD COLUMN father_occupation VARCHAR(100) AFTER father_name;
+-- ALTER TABLE students ADD COLUMN mother_name VARCHAR(100) AFTER father_occupation;
+-- ALTER TABLE students ADD COLUMN mother_occupation VARCHAR(100) AFTER mother_name;
+-- ALTER TABLE students ADD COLUMN blood_group VARCHAR(10) AFTER mother_occupation;
+-- ALTER TABLE students ADD COLUMN sibling_name VARCHAR(100) AFTER blood_group;
+-- ALTER TABLE students ADD COLUMN sibling_grade VARCHAR(50) AFTER sibling_name;
+-- ALTER TABLE students ADD COLUMN class_id INT AFTER joined_grade;
+-- ALTER TABLE students ADD COLUMN stream VARCHAR(50) AFTER class_id;
+-- ALTER TABLE students ADD CONSTRAINT fk_student_class FOREIGN KEY (class_id) REFERENCES classes(id);
 
 -- Teachers Table
 CREATE TABLE teachers (
@@ -35,8 +57,27 @@ CREATE TABLE teachers (
     user_id INT UNIQUE,
     full_name VARCHAR(100) NOT NULL,
     subject VARCHAR(50) NOT NULL,
+    date_of_birth DATE,
+    permanent_address TEXT,
+    date_of_first_appointment DATE,
+    appointed_subject VARCHAR(100),
+    teacher_grade VARCHAR(50),
+    education_qualification TEXT,
+    professional_qualifications TEXT,
+    medium VARCHAR(50),
+    mobile_number VARCHAR(20),
     FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
 );
+
+-- ALTER TABLE teachers ADD COLUMN date_of_birth DATE AFTER subject;
+-- ALTER TABLE teachers ADD COLUMN permanent_address TEXT AFTER date_of_birth;
+-- ALTER TABLE teachers ADD COLUMN date_of_first_appointment DATE AFTER permanent_address;
+-- ALTER TABLE teachers ADD COLUMN appointed_subject VARCHAR(100) AFTER date_of_first_appointment;
+-- ALTER TABLE teachers ADD COLUMN teacher_grade VARCHAR(50) AFTER appointed_subject;
+-- ALTER TABLE teachers ADD COLUMN education_qualification TEXT AFTER teacher_grade;
+-- ALTER TABLE teachers ADD COLUMN professional_qualifications TEXT AFTER education_qualification;
+-- ALTER TABLE teachers ADD COLUMN medium VARCHAR(50) AFTER professional_qualifications;
+-- ALTER TABLE teachers ADD COLUMN mobile_number VARCHAR(20) AFTER medium;
 
 -- Teacher-Grade Assignment Table
 CREATE TABLE teacher_grade (

@@ -13,6 +13,15 @@ $message_type = '';
 if(isset($_POST['add_teacher'])){
     $full_name = mysqli_real_escape_string($conn, $_POST['full_name']);
     $subject = mysqli_real_escape_string($conn, $_POST['subject']);
+    $date_of_birth = mysqli_real_escape_string($conn, $_POST['date_of_birth']);
+    $permanent_address = mysqli_real_escape_string($conn, $_POST['permanent_address']);
+    $date_of_first_appointment = mysqli_real_escape_string($conn, $_POST['date_of_first_appointment']);
+    $appointed_subject = mysqli_real_escape_string($conn, $_POST['appointed_subject']);
+    $teacher_grade = mysqli_real_escape_string($conn, $_POST['teacher_grade']);
+    $education_qualification = mysqli_real_escape_string($conn, $_POST['education_qualification']);
+    $professional_qualifications = mysqli_real_escape_string($conn, $_POST['professional_qualifications']);
+    $medium = mysqli_real_escape_string($conn, $_POST['medium']);
+    $mobile_number = mysqli_real_escape_string($conn, $_POST['mobile_number']);
     $username = mysqli_real_escape_string($conn, $_POST['username']);
     $password = $_POST['password']; // Not escaped yet, will be hashed
     $confirm_password = $_POST['confirm_password'];
@@ -42,12 +51,8 @@ if(isset($_POST['add_teacher'])){
                 $user_id = mysqli_insert_id($conn);
 
                 // 2. Insert into teachers table, linking with user_id
-                // IMPORTANT: Ensure your `teachers` table has a `user_id` column referencing the `users` table `id`.
-                // If your `teachers` table uses its `id` as the primary key and it's also the `user_id`, adjust accordingly.
-                // For this implementation, we assume `teachers.id` will also be the `user_id` for simplicity if not separate PK.
-                // If `teachers` has its own auto-incrementing `id` and a separate `user_id` foreign key, use that.
-                // For now, I'm assuming `teachers.id` can be set to the `user_id` from the `users` table.
-                $insert_teacher_sql = "INSERT INTO teachers (id, full_name, subject, user_id) VALUES ('$user_id', '$full_name', '$subject', '$user_id')";
+                $insert_teacher_sql = "INSERT INTO teachers (id, full_name, subject, date_of_birth, permanent_address, date_of_first_appointment, appointed_subject, teacher_grade, education_qualification, professional_qualifications, medium, mobile_number, user_id) 
+                                       VALUES ('$user_id', '$full_name', '$subject', '$date_of_birth', '$permanent_address', '$date_of_first_appointment', '$appointed_subject', '$teacher_grade', '$education_qualification', '$professional_qualifications', '$medium', '$mobile_number', '$user_id')";
                 if(!mysqli_query($conn, $insert_teacher_sql)){
                     $message = "Error adding teacher: " . mysqli_error($conn);
                     $message_type = 'danger';
@@ -128,6 +133,52 @@ if(isset($_POST['add_teacher'])){
                         <label for="subject">Subject:</label>
                         <input type="text" id="subject" name="subject" required 
                                value="<?php echo htmlspecialchars($_POST['subject'] ?? ''); ?>">
+                    </div>
+                    <div class="form-group">
+                        <label for="date_of_birth">Date of Birth:</label>
+                        <input type="date" id="date_of_birth" name="date_of_birth" 
+                               value="<?php echo htmlspecialchars($_POST['date_of_birth'] ?? ''); ?>">
+                    </div>
+                    <div class="form-group">
+                        <label for="permanent_address">Permanent Address:</label>
+                        <textarea id="permanent_address" name="permanent_address" rows="3"><?php echo htmlspecialchars($_POST['permanent_address'] ?? ''); ?></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="date_of_first_appointment">Date of First Appointment:</label>
+                        <input type="date" id="date_of_first_appointment" name="date_of_first_appointment" 
+                               value="<?php echo htmlspecialchars($_POST['date_of_first_appointment'] ?? ''); ?>">
+                    </div>
+                    <div class="form-group">
+                        <label for="appointed_subject">Appointed Subject:</label>
+                        <input type="text" id="appointed_subject" name="appointed_subject" 
+                               value="<?php echo htmlspecialchars($_POST['appointed_subject'] ?? ''); ?>">
+                    </div>
+                    <div class="form-group">
+                        <label for="teacher_grade">Teacher Grade:</label>
+                        <input type="text" id="teacher_grade" name="teacher_grade" 
+                               value="<?php echo htmlspecialchars($_POST['teacher_grade'] ?? ''); ?>">
+                    </div>
+                    <div class="form-group">
+                        <label for="education_qualification">Education Qualification:</label>
+                        <textarea id="education_qualification" name="education_qualification" rows="3"><?php echo htmlspecialchars($_POST['education_qualification'] ?? ''); ?></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="professional_qualifications">Professional Qualifications:</label>
+                        <textarea id="professional_qualifications" name="professional_qualifications" rows="3"><?php echo htmlspecialchars($_POST['professional_qualifications'] ?? ''); ?></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="medium">Medium:</label>
+                        <select id="medium" name="medium">
+                            <option value="">Select Medium</option>
+                            <option value="Sinhala" <?php echo (($_POST['medium'] ?? '') == 'Sinhala') ? 'selected' : ''; ?>>Sinhala</option>
+                            <option value="Tamil" <?php echo (($_POST['medium'] ?? '') == 'Tamil') ? 'selected' : ''; ?>>Tamil</option>
+                            <option value="English" <?php echo (($_POST['medium'] ?? '') == 'English') ? 'selected' : ''; ?>>English</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="mobile_number">Mobile Number:</label>
+                        <input type="text" id="mobile_number" name="mobile_number" 
+                               value="<?php echo htmlspecialchars($_POST['mobile_number'] ?? ''); ?>">
                     </div>
                     <div class="form-group">
                         <label for="username">Username:</label>

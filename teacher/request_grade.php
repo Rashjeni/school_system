@@ -7,7 +7,12 @@ if(!isset($_SESSION['role']) || $_SESSION['role'] != 'teacher'){
     exit;
 }
 
-$teacher_id = $_SESSION['user_id'];
+$user_id = $_SESSION['user_id'];
+
+// Get actual teacher ID
+$teacher_query = mysqli_query($conn, "SELECT id FROM teachers WHERE user_id = '$user_id'");
+$teacher_data = mysqli_fetch_assoc($teacher_query);
+$teacher_id = $teacher_data['id'];
 
 $message = '';
 $message_type = '';
@@ -80,9 +85,15 @@ if(isset($_POST['request_grade'])) {
 }
 
 // Get all grades that are not assigned and not pending
+$excluded_ids = array_merge($assigned_grade_ids, $pending_grade_ids);
+$where_clause = "";
+if (!empty($excluded_ids)) {
+    $where_clause = "WHERE g.id NOT IN (" . implode(',', $excluded_ids) . ")";
+}
+
 $available_grades_query = mysqli_query($conn, "SELECT g.id, g.grade_number 
                                                FROM grades g
-                                               WHERE g.id NOT IN (" . implode(',', array_merge($assigned_grade_ids, $pending_grade_ids)) . ")
+                                               $where_clause
                                                ORDER BY g.grade_number ASC");
 
 // Get request history

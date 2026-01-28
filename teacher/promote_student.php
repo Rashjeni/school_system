@@ -38,11 +38,11 @@ if(isset($_POST['promote'])){
         $current_grade = $student_data_promote['current_grade'];
         $student_name = $student_data_promote['full_name'];
 
-        if($current_grade < 13){
-            $new_grade = $current_grade + 1;
-            mysqli_query($conn, "UPDATE students SET current_grade='$new_grade' WHERE id='$student_id'");
-            mysqli_query($conn, "INSERT INTO student_history (student_id, grade, action) 
-                                 VALUES ('$student_id', '$new_grade', 'promote')");
+    if($current_grade < 13){
+        $new_grade = $current_grade + 1;
+        mysqli_query($conn, "UPDATE students SET current_grade='$new_grade' WHERE id='$student_id'");
+        mysqli_query($conn, "INSERT INTO student_history (student_id, grade, action) 
+                             VALUES ('$student_id', '$new_grade', 'promote')");
             $message = "Student '$student_name' promoted to Grade $new_grade!";
             $message_type = 'success';
         } else {
@@ -103,7 +103,7 @@ $students_res_dropdown = mysqli_query($conn, "
                         <?php echo $message; ?>
                     </div>
                 <?php endif; ?>
-                <form method="post">
+<form method="post">
                     <div class="form-group">
                         <label for="student_id">Select Student to Promote:</label>
                         <select id="student_id" name="student_id" required>
@@ -111,15 +111,15 @@ $students_res_dropdown = mysqli_query($conn, "
                                 <?php while($row = mysqli_fetch_assoc($students_res_dropdown)): ?>
                                     <option value="<?php echo $row['id']; ?>">
                                         <?php echo htmlspecialchars($row['full_name']) . " - Grade " . htmlspecialchars($row['current_grade_number']); ?>
-                                    </option>
+            </option>
                                 <?php endwhile; ?>
                             <?php else: ?>
                                 <option value="">No active students in your assigned grades to promote</option>
                             <?php endif; ?>
-                        </select>
+    </select>
                     </div>
                     <button type="submit" name="promote" class="btn btn-primary">Promote Student</button>
-                </form>
+</form>
             </div>
         </div>
     </div>

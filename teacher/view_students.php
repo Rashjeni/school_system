@@ -16,7 +16,7 @@ $message_type = '';
 
 // Get students in teacher's assigned grades with class information
 $students_res = mysqli_query($conn, "
-    SELECT s.id, s.full_name, g.grade_number AS current_grade_number, c.class_name, s.status
+    SELECT s.*, g.grade_number AS current_grade_number, c.class_name
     FROM students s
     JOIN classes c ON s.class_id = c.id
     JOIN grades g ON c.grade_id = g.id
@@ -82,6 +82,9 @@ $students_res = mysqli_query($conn, "
     <tr>
         <th>ID</th>
         <th>Name</th>
+        <th>Father's Name</th>
+        <th>Mother's Name</th>
+        <th>Blood Group</th>
         <th>Grade</th>
                                 <th>Class</th>
                                 <th>Status</th>
@@ -94,6 +97,9 @@ $students_res = mysqli_query($conn, "
     <tr>
                                         <td><?php echo htmlspecialchars($row['id']); ?></td>
                                         <td><?php echo htmlspecialchars($row['full_name']); ?></td>
+                                        <td><?php echo htmlspecialchars($row['father_name'] ?? 'N/A'); ?></td>
+                                        <td><?php echo htmlspecialchars($row['mother_name'] ?? 'N/A'); ?></td>
+                                        <td><?php echo htmlspecialchars($row['blood_group'] ?? 'N/A'); ?></td>
                                         <td><?php echo htmlspecialchars($row['current_grade_number']); ?></td>
                                         <td><?php echo htmlspecialchars($row['class_name'] ?? 'N/A'); ?></td>
                                         <td><?php echo htmlspecialchars(ucfirst($row['status'])); ?></td>
@@ -105,7 +111,7 @@ $students_res = mysqli_query($conn, "
                                 <?php endwhile; ?>
                             <?php else: ?>
                                 <tr>
-                                    <td colspan="6" class="text-center">No active students assigned to you.</td>
+                                    <td colspan="9" class="text-center">No active students assigned to you.</td>
                                 </tr>
                             <?php endif; ?>
                         </tbody>

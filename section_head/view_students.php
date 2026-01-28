@@ -59,7 +59,7 @@ if (!empty($stream_id) && !empty($stream_name)) {
 $where_clause = !empty($filter_sql_students) ? " AND " . implode(" AND ", $filter_sql_students) : "";
 
 // Get students based on section head's assignment
-$res = mysqli_query($conn, "SELECT s.id, s.admin_number, s.full_name, s.parent_name, s.contact_number, g.grade_number, c.class_name, s.status, s.stream 
+$res = mysqli_query($conn, "SELECT s.*, g.grade_number, c.class_name 
                            FROM students s
                            JOIN grades g ON s.current_grade = g.id
                            LEFT JOIN classes c ON s.class_id = c.id
@@ -116,7 +116,9 @@ $res = mysqli_query($conn, "SELECT s.id, s.admin_number, s.full_name, s.parent_n
                                 <th>ID</th>
                                 <th>Admission No.</th>
                                 <th>Name</th>
-                                <th>Parents' Name</th>
+                                <th>Father's Name</th>
+                                <th>Mother's Name</th>
+                                <th>Blood Group</th>
                                 <th>Contact No.</th>
                                 <th>Grade</th>
                                 <th>Class</th>
@@ -131,7 +133,9 @@ $res = mysqli_query($conn, "SELECT s.id, s.admin_number, s.full_name, s.parent_n
                                         <td><?php echo htmlspecialchars($row['id']); ?></td>
                                         <td><?php echo htmlspecialchars($row['admin_number']); ?></td>
                                         <td><?php echo htmlspecialchars($row['full_name']); ?></td>
-                                        <td><?php echo htmlspecialchars($row['parent_name']); ?></td>
+                                        <td><?php echo htmlspecialchars($row['father_name'] ?? 'N/A'); ?></td>
+                                        <td><?php echo htmlspecialchars($row['mother_name'] ?? 'N/A'); ?></td>
+                                        <td><?php echo htmlspecialchars($row['blood_group'] ?? 'N/A'); ?></td>
                                         <td><?php echo htmlspecialchars($row['contact_number']); ?></td>
                                         <td><?php echo htmlspecialchars($row['grade_number']); ?></td>
                                         <td><?php echo htmlspecialchars($row['class_name'] ?? 'N/A'); ?></td>
@@ -141,7 +145,7 @@ $res = mysqli_query($conn, "SELECT s.id, s.admin_number, s.full_name, s.parent_n
                                 <?php endwhile; ?>
                             <?php else: ?>
                                 <tr>
-                                    <td colspan="9" class="text-center">No students found in your assigned section.</td>
+                                    <td colspan="11" class="text-center">No students found in your assigned section.</td>
                                 </tr>
                             <?php endif; ?>
                         </tbody>

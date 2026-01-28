@@ -108,10 +108,22 @@ $student_data = mysqli_fetch_assoc($student_query);
                         <?php if($student_data['admin_number']): ?>
                         <p><strong>Admission Number:</strong><br><?php echo htmlspecialchars($student_data['admin_number']); ?></p>
                         <?php endif; ?>
+                        <p><strong>Current Grade:</strong><br>Grade <?php echo htmlspecialchars($student_data['grade_number']); ?></p>
+                    </div>
+                    <div>
+                        <?php if($student_data['father_name']): ?>
+                        <p><strong>Father's Name:</strong><br><?php echo htmlspecialchars($student_data['father_name']); ?></p>
+                        <?php endif; ?>
+                        <?php if($student_data['mother_name']): ?>
+                        <p><strong>Mother's Name:</strong><br><?php echo htmlspecialchars($student_data['mother_name']); ?></p>
+                        <?php endif; ?>
+                        <?php if($student_data['blood_group']): ?>
+                        <p><strong>Blood Group:</strong><br><?php echo htmlspecialchars($student_data['blood_group']); ?></p>
+                        <?php endif; ?>
                     </div>
                     <div>
                         <?php if($student_data['parent_name']): ?>
-                        <p><strong>Parent's Name:</strong><br><?php echo htmlspecialchars($student_data['parent_name']); ?></p>
+                        <p><strong>Guardian's Name:</strong><br><?php echo htmlspecialchars($student_data['parent_name']); ?></p>
                         <?php endif; ?>
                         <?php if($student_data['contact_number']): ?>
                         <p><strong>Contact Number:</strong><br><?php echo htmlspecialchars($student_data['contact_number']); ?></p>

@@ -1,0 +1,17 @@
+theme: jekyll-theme-primer
+title: School Management System
+description: Hindu College Colombo - Comprehensive School Management Platform
+url: https://yourusername.github.io/school_system
+markdown: kramdown
+
+# Configure GitHub Pages
+plugins:
+  - jekyll-github-metadata
+  - jekyll-seo-tag
+  - jekyll-relative-links
+
+# Navigation
+nav:
+  - Getting Started: /
+  - Features: /features/
+  - Database: /database/

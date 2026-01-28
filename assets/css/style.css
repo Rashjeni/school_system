@@ -139,6 +139,17 @@ a:hover {
     margin-bottom: var(--spacing-lg);
 }
 
+.form-row {
+    display: flex;
+    gap: var(--spacing-md);
+    flex-wrap: wrap;
+}
+
+.form-row .form-group {
+    flex: 1;
+    min-width: 250px;
+}
+
 .form-group label {
     display: block;
     margin-bottom: var(--spacing-sm);
@@ -340,6 +351,19 @@ tbody tr:last-child td {
     color: var(--primary-color);
     border-bottom: 1px solid #eeeeee;
     padding-bottom: var(--spacing-xs);
+}
+
+.card-subtitle {
+    margin-top: var(--spacing-md);
+    margin-bottom: var(--spacing-sm);
+    padding-bottom: var(--spacing-xs);
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.card-subtitle h3 {
+    font-size: 1.2em;
+    color: var(--neutral-medium);
+    margin-bottom: 0;
 }
 
 .card-body {

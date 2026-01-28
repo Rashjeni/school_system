@@ -69,7 +69,24 @@ $student_data = mysqli_fetch_assoc($student_query);
             <div class="card-body">
                 <p><strong>Admission Number:</strong> <?php echo htmlspecialchars($student_data['admin_number']); ?></p>
                 <p><strong>Full Name:</strong> <?php echo htmlspecialchars($student_data['full_name']); ?></p>
-                <p><strong>Parents' Name:</strong> <?php echo htmlspecialchars($student_data['parent_name']); ?></p>
+                <div class="form-row">
+                    <p><strong>Father's Name:</strong> <?php echo htmlspecialchars($student_data['father_name'] ?? 'N/A'); ?></p>
+                    <p><strong>Occupation:</strong> <?php echo htmlspecialchars($student_data['father_occupation'] ?? 'N/A'); ?></p>
+                </div>
+                <div class="form-row">
+                    <p><strong>Mother's Name:</strong> <?php echo htmlspecialchars($student_data['mother_name'] ?? 'N/A'); ?></p>
+                    <p><strong>Occupation:</strong> <?php echo htmlspecialchars($student_data['mother_occupation'] ?? 'N/A'); ?></p>
+                </div>
+                <p><strong>Blood Group:</strong> <?php echo htmlspecialchars($student_data['blood_group'] ?? 'N/A'); ?></p>
+                <div class="card-subtitle">
+                    <h3>Sibling Information</h3>
+                </div>
+                <p><strong>Sibling Name:</strong> <?php echo htmlspecialchars($student_data['sibling_name'] ?? 'N/A'); ?></p>
+                <p><strong>Sibling Grade:</strong> <?php echo htmlspecialchars($student_data['sibling_grade'] ?? 'N/A'); ?></p>
+                <div class="card-subtitle">
+                    <h3>Additional Contact</h3>
+                </div>
+                <p><strong>Guardian's Name:</strong> <?php echo htmlspecialchars($student_data['parent_name']); ?></p>
                 <p><strong>Contact Number:</strong> <?php echo htmlspecialchars($student_data['contact_number']); ?></p>
                 <p><strong>Current Grade:</strong> <?php echo htmlspecialchars($student_data['current_grade_number']); ?></p>
                 <p><strong>Joined Grade:</strong> <?php echo htmlspecialchars($student_data['joined_grade_number']); ?></p>

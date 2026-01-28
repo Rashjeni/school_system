@@ -27,8 +27,29 @@ $teacher = mysqli_fetch_assoc($teacher_query);
 if(isset($_POST['update'])){
     $name = mysqli_real_escape_string($conn, $_POST['full_name']);
     $subject = mysqli_real_escape_string($conn, $_POST['subject']);
+    $date_of_birth = mysqli_real_escape_string($conn, $_POST['date_of_birth']);
+    $permanent_address = mysqli_real_escape_string($conn, $_POST['permanent_address']);
+    $date_of_first_appointment = mysqli_real_escape_string($conn, $_POST['date_of_first_appointment']);
+    $appointed_subject = mysqli_real_escape_string($conn, $_POST['appointed_subject']);
+    $teacher_grade = mysqli_real_escape_string($conn, $_POST['teacher_grade']);
+    $education_qualification = mysqli_real_escape_string($conn, $_POST['education_qualification']);
+    $professional_qualifications = mysqli_real_escape_string($conn, $_POST['professional_qualifications']);
+    $medium = mysqli_real_escape_string($conn, $_POST['medium']);
+    $mobile_number = mysqli_real_escape_string($conn, $_POST['mobile_number']);
 
-    $update_sql = "UPDATE teachers SET full_name='$name', subject='$subject' WHERE id='$id'";
+    $update_sql = "UPDATE teachers SET 
+                    full_name='$name', 
+                    subject='$subject',
+                    date_of_birth='$date_of_birth',
+                    permanent_address='$permanent_address',
+                    date_of_first_appointment='$date_of_first_appointment',
+                    appointed_subject='$appointed_subject',
+                    teacher_grade='$teacher_grade',
+                    education_qualification='$education_qualification',
+                    professional_qualifications='$professional_qualifications',
+                    medium='$medium',
+                    mobile_number='$mobile_number'
+                   WHERE id='$id'";
     if(mysqli_query($conn, $update_sql)){
         $message = "Teacher updated successfully!";
         $message_type = 'success';
@@ -95,6 +116,52 @@ if(isset($_POST['update'])){
                         <label for="subject">Subject:</label>
                         <input type="text" id="subject" name="subject" 
                                value="<?php echo htmlspecialchars($teacher['subject']); ?>" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="date_of_birth">Date of Birth:</label>
+                        <input type="date" id="date_of_birth" name="date_of_birth" 
+                               value="<?php echo htmlspecialchars($teacher['date_of_birth']); ?>">
+                    </div>
+                    <div class="form-group">
+                        <label for="permanent_address">Permanent Address:</label>
+                        <textarea id="permanent_address" name="permanent_address" rows="3"><?php echo htmlspecialchars($teacher['permanent_address']); ?></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="date_of_first_appointment">Date of First Appointment:</label>
+                        <input type="date" id="date_of_first_appointment" name="date_of_first_appointment" 
+                               value="<?php echo htmlspecialchars($teacher['date_of_first_appointment']); ?>">
+                    </div>
+                    <div class="form-group">
+                        <label for="appointed_subject">Appointed Subject:</label>
+                        <input type="text" id="appointed_subject" name="appointed_subject" 
+                               value="<?php echo htmlspecialchars($teacher['appointed_subject']); ?>">
+                    </div>
+                    <div class="form-group">
+                        <label for="teacher_grade">Teacher Grade:</label>
+                        <input type="text" id="teacher_grade" name="teacher_grade" 
+                               value="<?php echo htmlspecialchars($teacher['teacher_grade']); ?>">
+                    </div>
+                    <div class="form-group">
+                        <label for="education_qualification">Education Qualification:</label>
+                        <textarea id="education_qualification" name="education_qualification" rows="3"><?php echo htmlspecialchars($teacher['education_qualification']); ?></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="professional_qualifications">Professional Qualifications:</label>
+                        <textarea id="professional_qualifications" name="professional_qualifications" rows="3"><?php echo htmlspecialchars($teacher['professional_qualifications']); ?></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="medium">Medium:</label>
+                        <select id="medium" name="medium">
+                            <option value="">Select Medium</option>
+                            <option value="Sinhala" <?php echo ($teacher['medium'] == 'Sinhala') ? 'selected' : ''; ?>>Sinhala</option>
+                            <option value="Tamil" <?php echo ($teacher['medium'] == 'Tamil') ? 'selected' : ''; ?>>Tamil</option>
+                            <option value="English" <?php echo ($teacher['medium'] == 'English') ? 'selected' : ''; ?>>English</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="mobile_number">Mobile Number:</label>
+                        <input type="text" id="mobile_number" name="mobile_number" 
+                               value="<?php echo htmlspecialchars($teacher['mobile_number'] ?? ''); ?>">
                     </div>
                     <button type="submit" name="update" class="btn btn-primary">Update Teacher</button>
 </form>

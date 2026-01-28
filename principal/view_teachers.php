@@ -68,6 +68,10 @@ $res = mysqli_query($conn, "SELECT t.*,
                                 <th>ID</th>
                                 <th>Name</th>
                                 <th>Subject</th>
+                                <th>Grade</th>
+                                <th>Mobile</th>
+                                <th>Medium</th>
+                                <th>DOB</th>
                                 <th>Assigned Classes</th>
                             </tr>
                         </thead>
@@ -78,12 +82,16 @@ $res = mysqli_query($conn, "SELECT t.*,
                                         <td><?php echo htmlspecialchars($row['id']); ?></td>
                                         <td><?php echo htmlspecialchars($row['full_name']); ?></td>
                                         <td><?php echo htmlspecialchars($row['subject']); ?></td>
+                                        <td><?php echo htmlspecialchars($row['teacher_grade'] ?? 'N/A'); ?></td>
+                                        <td><?php echo htmlspecialchars($row['mobile_number'] ?? 'N/A'); ?></td>
+                                        <td><?php echo htmlspecialchars($row['medium'] ?? 'N/A'); ?></td>
+                                        <td><?php echo htmlspecialchars($row['date_of_birth'] ?? 'N/A'); ?></td>
                                         <td><?php echo htmlspecialchars($row['assigned_classes'] ?? 'None'); ?></td>
                                     </tr>
                                 <?php endwhile; ?>
                             <?php else: ?>
                                 <tr>
-                                    <td colspan="4" class="text-center">No teachers found.</td>
+                                    <td colspan="8" class="text-center">No teachers found.</td>
                                 </tr>
                             <?php endif; ?>
                         </tbody>

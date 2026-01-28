@@ -10,7 +10,7 @@ if(!isset($_SESSION['role']) || $_SESSION['role'] != 'teacher'){
 $teacher_id = $_SESSION['user_id']; // Assuming user_id for teacher is their teacher ID
 
 // Fetch teacher details
-$teacher_query = mysqli_query($conn, "SELECT full_name, subject FROM teachers WHERE id = '$teacher_id'");
+$teacher_query = mysqli_query($conn, "SELECT * FROM teachers WHERE id = '$teacher_id'");
 if(mysqli_num_rows($teacher_query) == 0) {
     header("Location: dashboard.php"); 
     exit;
@@ -64,6 +64,15 @@ while($row = mysqli_fetch_assoc($assigned_grades_query)) {
             <div class="card-body">
                 <p><strong>Full Name:</strong> <?php echo htmlspecialchars($teacher_data['full_name']); ?></p>
                 <p><strong>Subject:</strong> <?php echo htmlspecialchars($teacher_data['subject']); ?></p>
+                <p><strong>Date of Birth:</strong> <?php echo htmlspecialchars($teacher_data['date_of_birth'] ?? 'N/A'); ?></p>
+                <p><strong>Permanent Address:</strong> <?php echo nl2br(htmlspecialchars($teacher_data['permanent_address'] ?? 'N/A')); ?></p>
+                <p><strong>Date of First Appointment:</strong> <?php echo htmlspecialchars($teacher_data['date_of_first_appointment'] ?? 'N/A'); ?></p>
+                <p><strong>Appointed Subject:</strong> <?php echo htmlspecialchars($teacher_data['appointed_subject'] ?? 'N/A'); ?></p>
+                <p><strong>Teacher Grade:</strong> <?php echo htmlspecialchars($teacher_data['teacher_grade'] ?? 'N/A'); ?></p>
+                <p><strong>Education Qualification:</strong> <?php echo nl2br(htmlspecialchars($teacher_data['education_qualification'] ?? 'N/A')); ?></p>
+                <p><strong>Professional Qualifications:</strong> <?php echo nl2br(htmlspecialchars($teacher_data['professional_qualifications'] ?? 'N/A')); ?></p>
+                <p><strong>Medium:</strong> <?php echo htmlspecialchars($teacher_data['medium'] ?? 'N/A'); ?></p>
+                <p><strong>Mobile Number:</strong> <?php echo htmlspecialchars($teacher_data['mobile_number'] ?? 'N/A'); ?></p>
                 <p><strong>Assigned Grades:</strong> 
                     <?php 
                         if (!empty($assigned_grades)) {

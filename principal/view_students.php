@@ -8,7 +8,7 @@ if(!isset($_SESSION['role']) || $_SESSION['role'] != 'principal'){
 }
 
 // Get all students with their grade numbers and class names
-$res = mysqli_query($conn, "SELECT s.id, s.admin_number, s.full_name, s.parent_name, s.contact_number, g.grade_number, c.class_name, s.status 
+$res = mysqli_query($conn, "SELECT s.*, g.grade_number, c.class_name 
                            FROM students s
                            JOIN grades g ON s.current_grade = g.id
                            LEFT JOIN classes c ON s.class_id = c.id
@@ -65,7 +65,9 @@ $res = mysqli_query($conn, "SELECT s.id, s.admin_number, s.full_name, s.parent_n
                                 <th>ID</th>
                                 <th>Admission No.</th>
                                 <th>Name</th>
-                                <th>Parents' Name</th>
+                                <th>Father's Name</th>
+                                <th>Mother's Name</th>
+                                <th>Blood Group</th>
                                 <th>Contact No.</th>
                                 <th>Grade</th>
                                 <th>Class</th>
@@ -79,7 +81,9 @@ $res = mysqli_query($conn, "SELECT s.id, s.admin_number, s.full_name, s.parent_n
                                         <td><?php echo htmlspecialchars($row['id']); ?></td>
                                         <td><?php echo htmlspecialchars($row['admin_number']); ?></td>
                                         <td><?php echo htmlspecialchars($row['full_name']); ?></td>
-                                        <td><?php echo htmlspecialchars($row['parent_name']); ?></td>
+                                        <td><?php echo htmlspecialchars($row['father_name'] ?? 'N/A'); ?></td>
+                                        <td><?php echo htmlspecialchars($row['mother_name'] ?? 'N/A'); ?></td>
+                                        <td><?php echo htmlspecialchars($row['blood_group'] ?? 'N/A'); ?></td>
                                         <td><?php echo htmlspecialchars($row['contact_number']); ?></td>
                                         <td><?php echo htmlspecialchars($row['grade_number']); ?></td>
                                         <td><?php echo htmlspecialchars($row['class_name'] ?? 'N/A'); ?></td>
@@ -88,7 +92,7 @@ $res = mysqli_query($conn, "SELECT s.id, s.admin_number, s.full_name, s.parent_n
                                 <?php endwhile; ?>
                             <?php else: ?>
                                 <tr>
-                                    <td colspan="8" class="text-center">No students found.</td>
+                                    <td colspan="10" class="text-center">No students found.</td>
                                 </tr>
                             <?php endif; ?>
                         </tbody>
