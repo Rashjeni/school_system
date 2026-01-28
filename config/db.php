@@ -2,12 +2,14 @@
 
 include_once 'app.php';
 
-$host = "localhost";
-$user = "root";
-$pass = "";
-$db = "school_system";
+// Support environment variables for deployment
+$host = getenv('DB_HOST') ?: "localhost";
+$user = getenv('DB_USER') ?: "root";
+$pass = getenv('DB_PASS') ?: "";
+$db = getenv('DB_NAME') ?: "school_system";
+$port = getenv('DB_PORT') ?: 3306;
 
-$conn = mysqli_connect($host, $user, $pass, $db);
+$conn = mysqli_connect($host, $user, $pass, $db, $port);
 
 if(!$conn){
     die("Database connection failed: " . mysqli_connect_error());
