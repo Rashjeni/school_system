@@ -1,0 +1,8 @@
+{
+    "name": "school-system/school-system",
+    "description": "School Management System",
+    "type": "project",
+    "require": {
+        "php": ">=7.4"
+    }
+}
